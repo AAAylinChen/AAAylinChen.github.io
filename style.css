@@ -310,3 +310,26 @@ body{background:#fff;color:var(--ink)}
 .profile{background:radial-gradient(circle 180px at var(--light-x,72%) var(--light-y,25%),rgba(220,231,255,.46) 0%,rgba(236,222,248,.28) 25%,rgba(255,232,220,.18) 48%,transparent 76%),linear-gradient(135deg,#f6f8f9 0%,#fff 48%,#f4f6f7 100%)}
 .profile:after{opacity:.42;background:linear-gradient(118deg,transparent 30%,rgba(215,228,250,.22) 42%,rgba(234,218,243,.20) 49%,rgba(250,225,216,.17) 56%,transparent 68%);filter:blur(38px)}
 @media(prefers-reduced-motion:reduce){.profile{background:linear-gradient(135deg,#f6f8f9 0%,#fff 48%,#f4f6f7 100%)}}
+/* Softer frosted finish while retaining the current light and layout. */
+.nav{background:rgba(250,251,252,.74);-webkit-backdrop-filter:blur(36px) saturate(95%);backdrop-filter:blur(36px) saturate(95%)}
+.profile-details{background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(246,248,250,.56) 55%,rgba(255,255,255,.63));-webkit-backdrop-filter:blur(36px) saturate(95%);backdrop-filter:blur(36px) saturate(95%);border-color:rgba(255,255,255,.92);box-shadow:0 24px 55px rgba(89,102,113,.09),inset 0 1px 1px rgba(255,255,255,.98),inset 0 -1px 2px rgba(174,184,191,.14)}
+/* Mobile: centre the portrait above the introduction, with balanced spacing. */
+@media(max-width:720px){
+  .profile-intro{grid-template-columns:minmax(0,1fr);justify-items:stretch;gap:26px;padding:38px 0 42px}
+  .profile-photo,.profile-photo:hover{grid-row:1;justify-self:center;width:clamp(142px,42vw,178px);height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 23%;border:0}
+  .profile-copy{grid-row:2;min-width:0}
+  .profile h1{overflow-wrap:anywhere;line-height:1.08}
+}
+/* Mobile profile: keep the entire photo visible beside the name. */
+@media(max-width:720px){
+ .nav{position:relative}
+ .profile-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,32%);column-gap:16px;row-gap:0;align-items:start;padding:32px 0 38px}
+ .profile-copy{display:contents}
+ .profile-copy .eyebrow{grid-column:1;grid-row:1;margin:0 0 12px;align-self:start}
+ .profile-copy h1{grid-column:1;grid-row:2;margin:0 0 12px;font-size:clamp(29px,8vw,40px);line-height:1.08;overflow-wrap:normal}
+ .profile-copy .role{grid-column:1;grid-row:3;margin:0;font-size:15px;line-height:1.45}
+ .profile-photo,.profile-photo:hover{grid-column:2;grid-row:1 / span 3;justify-self:end;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 23%;margin:0;max-width:145px;border:0}
+ .profile-copy .summary{grid-column:1 / -1;grid-row:4;margin:25px 0 20px}
+ .profile-copy .profile-links{grid-column:1 / -1;grid-row:5}
+ .profile-copy .location{grid-column:1 / -1;grid-row:6;margin-top:20px}
+}
