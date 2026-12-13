@@ -341,3 +341,7 @@ body{background:#fff;color:var(--ink)}
 .nav{position:sticky;top:0;z-index:100}
 html{scroll-padding-top:100px}
 @media(max-width:720px){.nav{position:sticky;top:0}html{scroll-padding-top:125px}.nav-inner nav{gap:8px}.nav-inner nav a{font-size:clamp(10px,2.8vw,12px);white-space:nowrap}}
+
+
+/* Clip decorative effects without creating an internal scroll container. */
+.profile{overflow:clip}
